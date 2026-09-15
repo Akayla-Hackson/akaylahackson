@@ -18,10 +18,26 @@ body {
     text-align: start;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+}
+
+/* Centered page background sized to the window, not the page, so the
+   framing stays consistent at any width. It is taller than the window
+   (a slight zoom) and slides up as the page scrolls; see the script at
+   the bottom of bio.html, which sets --bg-progress from 0 to 1. */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 125vh;
+    transform: translateY(calc(var(--bg-progress, 0) * -25vh));
+    will-change: transform;
+    z-index: -1;
     background-image: url(../pics/styling_pics/stanford_wallpaper.webp);
     background-size: cover;
     background-repeat: no-repeat;
-    /* background-position: 0% 25%; */
+    background-position: center top;
 }
 /***********************************************************/
 

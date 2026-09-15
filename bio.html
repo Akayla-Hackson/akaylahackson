@@ -524,6 +524,29 @@
 
     </script>
 
+    <script>
+        // Slide the background as the page scrolls (0 at top, 1 at bottom).
+        (function () {
+            const root = document.body;
+            let ticking = false;
+            function update() {
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+                root.style.setProperty('--bg-progress', progress);
+                ticking = false;
+            }
+            function requestUpdate() {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(update);
+                }
+            }
+            window.addEventListener('scroll', requestUpdate, { passive: true });
+            window.addEventListener('resize', requestUpdate);
+            update();
+        })();
+    </script>
+
 </body>
 
 </html>
