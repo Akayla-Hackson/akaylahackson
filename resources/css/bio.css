@@ -442,6 +442,14 @@ h4 {
 
 /* IE: Nexus 7 */
 @media (max-width: 667px) {
+    .position-container {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+    .position-entity {
+        width: 50%;
+        justify-content: center;
+    }
     .background {
         width: 85%;
     }
