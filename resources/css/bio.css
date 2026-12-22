@@ -157,17 +157,60 @@ section{
     height: 35px;
 }
 
+/* The global overflow-x rule gives each line of text its own scrollbar on
+   phones, so turn it off here. */
+.education-data *,
+.experience * {
+    overflow: visible;
+}
+
+/* Experience timeline: the line runs down from the briefcase icon, and the
+   text lines up with the Education entries above. */
 .position-container {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    text-align: center;
+    padding-top: 10px;
+    background-color: white;
 }
 
 .position-entity {
-    padding: 10px;
+    position: relative;
+    padding: 0 10px 26px 45px;
     background-color: white;
-    display: inline-flex;
+}
+
+.position-entity:last-child {
+    padding-bottom: 10px;
+}
+
+/* Line */
+.position-entity::before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 12px;
+    bottom: -12px;
+    width: 2px;
+    background-color: #95b0b5;
+}
+
+.position-entity:last-child::before {
+    display: none;
+}
+
+/* Dot: hollow for past roles, filled for current ones */
+.position-entity::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #95b0b5;
+    border-radius: 50%;
+    background-color: white;
+}
+
+.position-entity.current::after {
+    background-color: #95b0b5;
 }
 
 .education-entity {
@@ -217,10 +260,40 @@ section{
     text-decoration: underline;
 }
 
-.position-data,
 .education-data {
     background-color: white;
     padding: 10px;
+}
+
+/* Title on the left, dates on the right, description across the full width */
+.position-data {
+    background-color: white;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+    align-items: baseline;
+}
+
+.position-timeline {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.company-position {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.position-company,
+.position-description {
+    grid-column: 1 / -1;
+    background-color: white;
+}
+
+.position-data .position-description {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.4;
 }
 
 .education-entity img {
@@ -442,13 +515,9 @@ h4 {
 
 /* IE: Nexus 7 */
 @media (max-width: 667px) {
-    .position-container {
-        flex-wrap: wrap;
-        align-items: flex-start;
-    }
-    .position-entity {
-        width: 50%;
-        justify-content: center;
+    /* Not enough room for dates beside the title, so put them above it */
+    .position-data {
+        display: block;
     }
     .background {
         width: 85%;
@@ -489,9 +558,6 @@ h4 {
     }
     .summary p {
         margin-left: 0;   
-    }
-    .position-entity{
-        margin-left: 0;
     }
     .education-entity {
         margin-left: 0;
